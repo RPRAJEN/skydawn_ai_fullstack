@@ -7,7 +7,7 @@ python -m venv venv
 venv\Scripts\activate
 To install libraries run command "pip install -r requirements.txt".
 ###===========train the models:====================
-run the train_doel file "python training/train_model.py"
+run the train_model file "python training/train_model.py"
 Then start FastAPI: "uvicorn app.main:app --reload"
 ###===========Frontend development – ReactJS=======
 Open another terminal. Navigate to the main project folder:
