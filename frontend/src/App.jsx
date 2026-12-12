@@ -5,6 +5,7 @@ import "./App.css";
 import Chatbot from "./components/Chatbot";
 
 function App() {
+    const [isChatOpen, setIsChatOpen] = useState(false);
 
     const [form, setForm] = useState({
         distance: 10,
@@ -223,8 +224,18 @@ function App() {
                 </div>
 
             </main>
-
-            <Chatbot />
+<button
+    className="chatbot-toggle"
+    onClick={() => setIsChatOpen(!isChatOpen)}
+>
+    {isChatOpen ? "✕" : "💬"}
+</button>
+             {/* Chatbot Window */}
+            {isChatOpen && (
+                <div className="chatbot-popup">
+                    <Chatbot />
+                </div>
+            )}
 
         </div>
     );
