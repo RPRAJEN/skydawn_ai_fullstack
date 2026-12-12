@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { predictDelivery } from "./api";
 import "./App.css";
+import Chatbot from "./components/Chatbot";
 
 function App() {
 
@@ -222,6 +223,8 @@ function App() {
                 </div>
 
             </main>
+
+            <Chatbot />
 
         </div>
     );

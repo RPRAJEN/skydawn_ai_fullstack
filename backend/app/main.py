@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 import joblib
+from app.api.ai import router as ai_router
 
 from app.schemas import DeliveryRequest
 
@@ -30,6 +31,9 @@ cluster_data = joblib.load("models/cluster_model.pkl")
 
 cluster_model = cluster_data["model"]
 cluster_scaler = cluster_data["scaler"]
+
+# Register AI router
+app.include_router(ai_router)
 
 @app.get("/")
 def home():
